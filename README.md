@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# hoylman-site
 
-## Getting Started
+Portfolio and client-landing site. Positioned around **Audit · Analytics ·
+Automation · AI** — the four-A framing, with *Audit* as the differentiator that
+makes the other three credible to the buyer.
 
-First, run the development server:
+Deliberately built to serve two audiences at once: a compliance/audit buyer and
+a hiring manager. They want the same evidence, so the case studies do double
+duty. Only the headline and CTA differ — see "Swapping the framing" below.
+
+## Stack
+
+| | |
+|---|---|
+| Framework | Next.js 16 (App Router, static export) |
+| Styling | Tailwind CSS v4 (`@theme` tokens in `globals.css`) |
+| Animation | Motion 12 |
+| Type | Space Grotesk (display) · Inter (body) · JetBrains Mono (labels) |
+
+## Run
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+```bash
+npm run build
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+`build` emits a fully static `out/` directory.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deploy (Cloudflare Pages, ~$0)
 
-## Learn More
+Connect the repo and set:
 
-To learn more about Next.js, take a look at the following resources:
+- **Build command** — `npm run build`
+- **Output directory** — `out`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Cloudflare Pages allows commercial use on the free tier with unlimited
+bandwidth. Vercel's Hobby tier does not permit commercial use, which matters
+here since this is a business site. Only recurring cost is the domain
+(~$10–15/yr at Cloudflare Registrar or Porkbun).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Design notes
 
-## Deploy on Vercel
+**Palette is audit-native.** Amber is the colour an auditor already reads as
+*look here*, so the exception/flag colour doubles as the brand accent. Cyan
+carries data, green carries clean/passed, red carries findings. Tokens live in
+`src/app/globals.css`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**The compass** (`CompassMark.tsx`) is the four-A concept made literal — a
+radar sweep scanning for exceptions, with the disciplines at N/E/S/W. Labels
+are HTML rather than SVG text so the leading "A" can carry the accent and the
+kerning is real. Coordinates are rounded via `q()` because raw trig differs in
+the last float digit between server and client and trips hydration.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Reveals fail open** (`ui.tsx`). Scroll animations are an enhancement, never a
+gate on content being readable. Some embedded webviews expose
+`IntersectionObserver` but never dispatch it; the probe detects that and shows
+everything rather than leaving the page blank below the fold.
+
+## Swapping the framing
+
+The client-vs-employer pivot is one block, in `About.tsx` under the `#contact`
+heading — the `<h2>` and the CTA row beneath it. Change those two and the rest
+of the site reads correctly for either audience.
+
+## Content honesty
+
+Every project card carries a real status badge (`Live` / `In build` /
+`Planned`). Three of the five are not built yet and say so. All demo data is
+synthetic — the strongest production work is under NDA and deliberately does
+not appear here.
+
+## Verification status
+
+Verified: production build passes TypeScript and prerenders statically; all six
+sections render with content; the exception-finder logic was executed in-browser
+and correctly flagged the planted exceptions; mobile at 375px has zero
+horizontal overflow.
+
+Not verified: the animations themselves. The preview pane used during the build
+was a hidden document, which suspends `requestAnimationFrame` and
+`IntersectionObserver`. Open `localhost:3000` in a real browser to check motion,
+the compass parallax, and the cursor-reactive grid.
