@@ -23,12 +23,18 @@ const TITLE = "Tyler Hoylman — Audit, Analytics, Automation, AI";
 const DESCRIPTION =
   "I build tested Python automation for internal audit, compliance, and accounting teams — access reviews, segregation-of-duties testing, transaction anomaly detection, and document verification. Chattanooga, TN and remote.";
 
+export const SITE_URL = "https://tylerhoylman.com";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: TITLE,
   description: DESCRIPTION,
+  alternates: { canonical: "/" },
   openGraph: {
     title: TITLE,
     description: DESCRIPTION,
+    url: SITE_URL,
+    siteName: "Tyler Hoylman",
     type: "website",
     locale: "en_US",
   },
