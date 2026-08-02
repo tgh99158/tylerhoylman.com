@@ -35,10 +35,16 @@ export default function Footer() {
             LinkedIn
           </a>
           <a
-            href="mailto:tyhoylman@gmail.com"
+            href="mailto:tyler@tylerhoylman.com"
             className="transition-colors hover:text-signal"
           >
             Email
+          </a>
+          <a
+            href="tel:+16783736033"
+            className="transition-colors hover:text-signal"
+          >
+            678.373.6033
           </a>
         </div>
       </div>

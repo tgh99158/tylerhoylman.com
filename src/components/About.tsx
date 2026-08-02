@@ -129,8 +129,11 @@ export default function About() {
           </Reveal>
           <Reveal delay={0.12}>
             <div className="mt-10 flex flex-wrap items-center gap-4">
-              <Magnetic href="mailto:tyhoylman@gmail.com">
-                tyhoylman@gmail.com
+              <Magnetic href="mailto:tyler@tylerhoylman.com">
+                tyler@tylerhoylman.com
+              </Magnetic>
+              <Magnetic href="tel:+16783736033" variant="ghost">
+                678.373.6033
               </Magnetic>
               <Magnetic
                 href="https://www.linkedin.com/in/tylerhoylman"
