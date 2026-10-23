@@ -5,9 +5,9 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Reveal, SectionHeading } from "./ui";
 
 /* ---------------------------------------------------------------------------
-   Synthetic journal-entry population. Entirely fabricated — no client data
-   appears anywhere on this site, and the planted exceptions below are the
-   four patterns a real control test would look for.
+   Synthetic batch of vendor bills. Entirely fabricated — no client data
+   appears anywhere on this site, and the planted problems below are the four
+   patterns an automated pre-payment check would look for.
 --------------------------------------------------------------------------- */
 
 type Entry = {
@@ -23,47 +23,47 @@ type Entry = {
 const APPROVAL_LIMIT = 5000;
 
 const ENTRIES: Entry[] = [
-  { id: "JE-1041", date: "06-01", day: "Mon", vendor: "Meridian Supply Co", amount: 12480, postedBy: "r.alvarez", approvedBy: "k.nguyen" },
-  { id: "JE-1042", date: "06-06", day: "Sat", vendor: "Delta Freight Ltd", amount: 8215.4, postedBy: "j.okafor", approvedBy: "k.nguyen" },
-  { id: "JE-1043", date: "06-08", day: "Mon", vendor: "Cardinal Print", amount: 1340.75, postedBy: "r.alvarez", approvedBy: "m.shah" },
-  { id: "JE-1044", date: "06-09", day: "Tue", vendor: "Ridgeline Legal", amount: 22750, postedBy: "s.patel", approvedBy: "k.nguyen" },
-  { id: "JE-1045", date: "06-10", day: "Wed", vendor: "Orchard Facilities", amount: 4950, postedBy: "j.okafor", approvedBy: "m.shah" },
-  { id: "JE-1046", date: "06-10", day: "Wed", vendor: "Orchard Facilities", amount: 4980, postedBy: "j.okafor", approvedBy: "m.shah" },
-  { id: "JE-1047", date: "06-11", day: "Thu", vendor: "Basalt Consulting", amount: 9600, postedBy: "s.patel", approvedBy: "s.patel" },
-  { id: "JE-1048", date: "06-12", day: "Fri", vendor: "Northgate Utilities", amount: 3187.22, postedBy: "r.alvarez", approvedBy: "k.nguyen" },
-  { id: "JE-1049", date: "06-15", day: "Mon", vendor: "Pinewood Logistics", amount: 15420.9, postedBy: "m.shah", approvedBy: "k.nguyen" },
-  { id: "JE-1050", date: "06-16", day: "Tue", vendor: "Cardinal Print", amount: 1340.75, postedBy: "r.alvarez", approvedBy: "m.shah" },
-  { id: "JE-1051", date: "06-18", day: "Thu", vendor: "Harbor Point Media", amount: 7300, postedBy: "j.okafor", approvedBy: "k.nguyen" },
-  { id: "JE-1052", date: "06-21", day: "Sun", vendor: "Delta Freight Ltd", amount: 6140, postedBy: "s.patel", approvedBy: "m.shah" },
-  { id: "JE-1053", date: "06-22", day: "Mon", vendor: "Meridian Supply Co", amount: 2018.6, postedBy: "r.alvarez", approvedBy: "k.nguyen" },
-  { id: "JE-1054", date: "06-24", day: "Wed", vendor: "Ironwood Services", amount: 4875, postedBy: "m.shah", approvedBy: "k.nguyen" },
+  { id: "INV-1041", date: "06-01", day: "Mon", vendor: "Meridian Supply Co", amount: 12480, postedBy: "r.alvarez", approvedBy: "k.nguyen" },
+  { id: "INV-1042", date: "06-06", day: "Sat", vendor: "Delta Freight Ltd", amount: 8215.4, postedBy: "j.okafor", approvedBy: "k.nguyen" },
+  { id: "INV-1043", date: "06-08", day: "Mon", vendor: "Cardinal Print", amount: 1340.75, postedBy: "r.alvarez", approvedBy: "m.shah" },
+  { id: "INV-1044", date: "06-09", day: "Tue", vendor: "Ridgeline Legal", amount: 22750, postedBy: "s.patel", approvedBy: "k.nguyen" },
+  { id: "INV-1045", date: "06-10", day: "Wed", vendor: "Orchard Facilities", amount: 4950, postedBy: "j.okafor", approvedBy: "m.shah" },
+  { id: "INV-1046", date: "06-10", day: "Wed", vendor: "Orchard Facilities", amount: 4980, postedBy: "j.okafor", approvedBy: "m.shah" },
+  { id: "INV-1047", date: "06-11", day: "Thu", vendor: "Basalt Consulting", amount: 9600, postedBy: "s.patel", approvedBy: "s.patel" },
+  { id: "INV-1048", date: "06-12", day: "Fri", vendor: "Northgate Utilities", amount: 3187.22, postedBy: "r.alvarez", approvedBy: "k.nguyen" },
+  { id: "INV-1049", date: "06-15", day: "Mon", vendor: "Pinewood Logistics", amount: 15420.9, postedBy: "m.shah", approvedBy: "k.nguyen" },
+  { id: "INV-1050", date: "06-16", day: "Tue", vendor: "Cardinal Print", amount: 1340.75, postedBy: "r.alvarez", approvedBy: "m.shah" },
+  { id: "INV-1051", date: "06-18", day: "Thu", vendor: "Harbor Point Media", amount: 7300, postedBy: "j.okafor", approvedBy: "k.nguyen" },
+  { id: "INV-1052", date: "06-21", day: "Sun", vendor: "Delta Freight Ltd", amount: 6140, postedBy: "s.patel", approvedBy: "m.shah" },
+  { id: "INV-1053", date: "06-22", day: "Mon", vendor: "Meridian Supply Co", amount: 2018.6, postedBy: "r.alvarez", approvedBy: "k.nguyen" },
+  { id: "INV-1054", date: "06-24", day: "Wed", vendor: "Ironwood Services", amount: 4875, postedBy: "m.shah", approvedBy: "k.nguyen" },
 ];
 
 type Finding = { code: string; label: string; severity: "high" | "medium" };
 
 const RULES: { code: string; label: string; test: (e: Entry, all: Entry[]) => boolean; severity: "high" | "medium" }[] = [
   {
-    code: "SOD-01",
-    label: "Poster is approver",
+    code: "SELF",
+    label: "Entered and approved by same person",
     severity: "high",
     test: (e) => e.postedBy === e.approvedBy,
   },
   {
-    code: "DUP-02",
-    label: "Duplicate vendor + amount",
+    code: "DUP",
+    label: "Possible duplicate bill",
     severity: "high",
     test: (e, all) =>
       all.some((o) => o.id !== e.id && o.vendor === e.vendor && o.amount === e.amount),
   },
   {
-    code: "THR-03",
-    label: "Posted just under approval limit",
+    code: "LIMIT",
+    label: "Just under the approval limit",
     severity: "medium",
     test: (e) => e.amount >= APPROVAL_LIMIT * 0.9 && e.amount < APPROVAL_LIMIT,
   },
   {
-    code: "CAL-04",
-    label: "Weekend posting",
+    code: "WKND",
+    label: "Entered on a weekend",
     severity: "medium",
     test: (e) => e.day === "Sat" || e.day === "Sun",
   },
@@ -138,14 +138,14 @@ export default function ExceptionFinder() {
       <div className="mx-auto max-w-6xl px-6 lg:px-10">
         <SectionHeading
           index="02"
-          eyebrow="Live demo"
+          eyebrow="See it work"
           title={
             <>
-              This is the job, running{" "}
-              <span className="text-signal">in your browser</span>.
+              Automation you can watch,{" "}
+              <span className="text-signal">right in your browser</span>.
             </>
           }
-          lede="Fourteen synthetic journal entries, four control tests. Press run and watch it work the population row by row — the same shape of output a real engagement produces, minus the client data."
+          lede="Fourteen sample vendor bills, four automatic checks. Press run and watch it review each one — the kind of check that catches a double-paid invoice before the money leaves. Set it up once and it runs every week without anyone remembering to."
         />
 
         <Reveal delay={0.1}>
@@ -158,10 +158,10 @@ export default function ExceptionFinder() {
                 <span className="h-2.5 w-2.5 rounded-full bg-pass/70" />
               </div>
               <span className="font-mono text-[0.72rem] tracking-[0.1em] text-ink-faint">
-                journal_entries_q2.csv
+                vendor_bills_june.csv
               </span>
               <span className="hidden font-mono text-[0.72rem] text-ink-faint sm:inline">
-                · {ENTRIES.length} rows · {RULES.length} tests
+                · {ENTRIES.length} rows · {RULES.length} checks
               </span>
 
               <div className="ml-auto flex items-center gap-2">
@@ -180,7 +180,7 @@ export default function ExceptionFinder() {
                   disabled={status === "running"}
                   className="rounded-full bg-signal px-5 py-1.5 font-mono text-[0.68rem] font-medium tracking-[0.16em] text-void uppercase transition-all hover:bg-[#ffc352] disabled:cursor-not-allowed disabled:opacity-45"
                 >
-                  {status === "running" ? "Scanning…" : status === "done" ? "Run again" : "Run analysis"}
+                  {status === "running" ? "Checking…" : status === "done" ? "Run again" : "Run check"}
                 </button>
               </div>
             </div>
@@ -210,11 +210,11 @@ export default function ExceptionFinder() {
               <table className="w-full min-w-[46rem] border-collapse text-left">
                 <thead>
                   <tr className="font-mono text-[0.66rem] tracking-[0.16em] text-ink-faint uppercase">
-                    <th className="px-5 py-3 font-medium">Entry</th>
+                    <th className="px-5 py-3 font-medium">Bill</th>
                     <th className="px-3 py-3 font-medium">Date</th>
                     <th className="px-3 py-3 font-medium">Vendor</th>
                     <th className="px-3 py-3 text-right font-medium">Amount</th>
-                    <th className="px-3 py-3 font-medium">Posted</th>
+                    <th className="px-3 py-3 font-medium">Entered</th>
                     <th className="px-3 py-3 font-medium">Approved</th>
                     <th className="px-5 py-3 font-medium">Result</th>
                   </tr>
@@ -318,9 +318,9 @@ export default function ExceptionFinder() {
 
             {/* ---- Summary ---- */}
             <div className="grid grid-cols-2 gap-px border-t border-line bg-line lg:grid-cols-4">
-              <Stat label="Rows scanned" value={`${scanned} / ${ENTRIES.length}`} />
+              <Stat label="Bills checked" value={`${scanned} / ${ENTRIES.length}`} />
               <Stat
-                label="Exceptions"
+                label="Flagged"
                 value={String(exceptionsSoFar)}
                 tone={exceptionsSoFar > 0 ? "flag" : undefined}
               />
@@ -346,10 +346,9 @@ export default function ExceptionFinder() {
 
         <Reveal delay={0.16}>
           <p className="mt-6 max-w-2xl font-mono text-[0.72rem] leading-relaxed text-ink-faint">
-            Synthetic data. Every exception above was planted deliberately — the
-            point is the mechanism, not the findings. A real engagement runs the
-            same four tests against millions of rows and writes each outcome to a
-            table you can query afterwards.
+            Sample data — every problem above was planted on purpose. In a real
+            setup, checks like these run on your actual bills or orders on a
+            schedule, and send you a short list of what needs a second look.
           </p>
         </Reveal>
       </div>

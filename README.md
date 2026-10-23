@@ -1,12 +1,12 @@
 # hoylman-site
 
-Portfolio and client-landing site. Positioned around **Audit · Analytics ·
-Automation · AI** — the four-A framing, with *Audit* as the differentiator that
-makes the other three credible to the buyer.
+Client-landing site for a one-person contract practice offering **Reporting ·
+Automation · Websites** to small and mid-sized businesses. The audit background
+stays in the About copy as a differentiator ("everything checks its own work")
+rather than as the headline.
 
-Deliberately built to serve two audiences at once: a compliance/audit buyer and
-a hiring manager. They want the same evidence, so the case studies do double
-duty. Only the headline and CTA differ — see "Swapping the framing" below.
+Page order: Hero → Services (with a "Sound familiar?" pain-point strip) → live
+bill-check demo → Work → How it works → About/Contact.
 
 ## Stack
 
@@ -48,10 +48,9 @@ here since this is a business site. Only recurring cost is the domain
 carries data, green carries clean/passed, red carries findings. Tokens live in
 `src/app/globals.css`.
 
-**The compass** (`CompassMark.tsx`) is the four-A concept made literal — a
-radar sweep scanning for exceptions, with the disciplines at N/E/S/W. Labels
-are HTML rather than SVG text so the leading "A" can carry the accent and the
-kerning is real. Coordinates are rounded via `q()` because raw trig differs in
+**The dial** (`CompassMark.tsx`) carries the three services at 120° spacing
+around a slow radar sweep. Labels are HTML rather than SVG text so the index
+number can carry the accent and the kerning is real. Coordinates are rounded via `q()` because raw trig differs in
 the last float digit between server and client and trips hydration.
 
 **Reveals fail open** (`ui.tsx`). Scroll animations are an enhancement, never a
@@ -67,10 +66,9 @@ of the site reads correctly for either audience.
 
 ## Content honesty
 
-Every project card carries a real status badge (`Live` / `In build` /
-`Planned`). Three of the five are not built yet and say so. All demo data is
-synthetic — the strongest production work is under NDA and deliberately does
-not appear here.
+Every project card is real work with a status badge (`Live` / `In daily use` /
+`Delivered`). Client work is described without naming the client. All demo data
+is synthetic.
 
 ## Verification status
 

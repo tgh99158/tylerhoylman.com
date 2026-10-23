@@ -5,20 +5,18 @@ import CompassMark from "./CompassMark";
 import GridField from "./GridField";
 import { Magnetic } from "./ui";
 
-const HEADLINE: { word: string; accent?: boolean }[] = [
-  { word: "Automation" },
-  { word: "that" },
-  { word: "produces" },
-  { word: "its" },
-  { word: "own" },
-  { word: "evidence.", accent: true },
+/** One line per service: automation → reporting → websites. */
+const HEADLINE: { words: string[]; accent?: boolean }[] = [
+  { words: ["Less", "busywork."] },
+  { words: ["Better", "numbers."] },
+  { words: ["More", "customers."], accent: true },
 ];
 
 const PROOF = [
   { stat: "$1B+", label: "Insurer — accounting automation delivered end to end" },
-  { stat: "F1000", label: "Fraud investigation led with SQL, Python, Power BI" },
+  { stat: "F1000", label: "Fortune 1000 — data investigation with SQL, Python, Power BI" },
+  { stat: "ERP", label: "Daily reporting work in Sage X3, SQL Server, SSRS, Crystal" },
   { stat: "MSBA", label: "UGA Terry College of Business — Business Analytics" },
-  { stat: "PCAP", label: "Python certified · Certified Arbutus Analytics Professional" },
 ];
 
 export default function Hero() {
@@ -48,33 +46,42 @@ export default function Hero() {
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
               className="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[0.7rem] tracking-[0.28em] uppercase"
             >
-              <span className="text-signal">Audit</span>
-              <Dot />
-              <span className="text-signal">Analytics</span>
+              <span className="text-signal">Reporting</span>
               <Dot />
               <span className="text-signal">Automation</span>
               <Dot />
-              <span className="text-signal">AI</span>
+              <span className="text-signal">Websites</span>
+              <Dot />
+              <span className="text-ink-faint">For small business</span>
             </motion.div>
 
-            <h1 className="mt-7 font-display text-[clamp(2.5rem,6.4vw,4.75rem)] leading-[0.98] font-semibold tracking-[-0.035em]">
-              {HEADLINE.map((w, i) => (
-                <span key={i} className="inline-block overflow-hidden pb-[0.08em]">
-                  <motion.span
-                    className={`inline-block ${
-                      w.accent ? "text-signal display-glow" : "text-ink"
-                    }`}
-                    initial={reduced ? { opacity: 0 } : { y: "108%" }}
-                    animate={reduced ? { opacity: 1 } : { y: 0 }}
-                    transition={{
-                      duration: 0.85,
-                      delay: 0.15 + i * 0.075,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                  >
-                    {w.word}
-                  </motion.span>
-                  {i < HEADLINE.length - 1 && <span className="inline-block">&nbsp;</span>}
+            <h1 className="mt-7 font-display text-[clamp(2.5rem,6.4vw,4.75rem)] leading-[1.02] font-semibold tracking-[-0.035em]">
+              {HEADLINE.map((line, li) => (
+                <span key={li} className="block">
+                  {line.words.map((word, wi) => {
+                    const i = li * 2 + wi;
+                    return (
+                      <span key={wi} className="inline-block overflow-hidden pb-[0.08em]">
+                        <motion.span
+                          className={`inline-block ${
+                            line.accent ? "text-signal display-glow" : "text-ink"
+                          }`}
+                          initial={reduced ? { opacity: 0 } : { y: "108%" }}
+                          animate={reduced ? { opacity: 1 } : { y: 0 }}
+                          transition={{
+                            duration: 0.85,
+                            delay: 0.15 + i * 0.075,
+                            ease: [0.22, 1, 0.36, 1],
+                          }}
+                        >
+                          {word}
+                        </motion.span>
+                        {wi < line.words.length - 1 && (
+                          <span className="inline-block">&nbsp;</span>
+                        )}
+                      </span>
+                    );
+                  })}
                 </span>
               ))}
             </h1>
@@ -85,10 +92,10 @@ export default function Hero() {
               transition={{ duration: 0.7, delay: 0.72 }}
               className="mt-8 max-w-xl text-[1.06rem] leading-relaxed text-ink-dim"
             >
-              I build tested Python systems for internal audit, compliance, and
-              accounting teams — access reviews, segregation-of-duties testing,
-              transaction anomaly detection, and document verification. Every run
-              leaves a queryable trail of what it checked and why it flagged.
+              I help small and mid-sized businesses get reports they can trust,
+              automate the repetitive work that eats up the week, and launch
+              websites that bring in customers. Contract and project-based work,
+              scoped to what you actually need.
             </motion.p>
 
             <motion.div
@@ -97,8 +104,8 @@ export default function Hero() {
               transition={{ duration: 0.7, delay: 0.85 }}
               className="mt-10 flex flex-wrap items-center gap-4"
             >
-              <Magnetic href="#work">
-                See the work
+              <Magnetic href="#services">
+                See services
                 <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">
                   →
                 </span>
@@ -119,7 +126,7 @@ export default function Hero() {
                   <span className="absolute inline-flex h-full w-full rounded-full bg-pass opacity-70 motion-safe:animate-ping" />
                   <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-pass" />
                 </span>
-                Open to select engagements
+                Taking on new projects
               </span>
               <span className="h-3 w-px bg-line-bright" />
               <span>Chattanooga, TN</span>

@@ -11,14 +11,11 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[0.68rem] tracking-[0.16em] text-ink-faint uppercase">
-          <span className="text-signal">A</span>
-          <span>udit</span>
-          <span className="text-signal">A</span>
-          <span>nalytics</span>
-          <span className="text-signal">A</span>
-          <span>utomation</span>
-          <span className="text-signal">A</span>
-          <span>I</span>
+          <span>Reporting</span>
+          <span className="text-signal">·</span>
+          <span>Automation</span>
+          <span className="text-signal">·</span>
+          <span>Websites</span>
         </div>
 
         <div className="flex items-center gap-5 font-mono text-[0.7rem] text-ink-faint">

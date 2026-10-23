@@ -2,12 +2,13 @@
 
 import { Reveal, SectionHeading } from "./ui";
 
-type Status = "live" | "building" | "planned";
+type Status = "live" | "production" | "delivered";
 
 type Project = {
   n: string;
   title: string;
   status: Status;
+  context: string;
   problem: string;
   approach: string;
   stack: string[];
@@ -16,60 +17,54 @@ type Project = {
 
 const STATUS_META: Record<Status, { label: string; className: string }> = {
   live: { label: "Live", className: "border-pass/40 text-pass" },
-  building: { label: "In build", className: "border-signal/40 text-signal" },
-  planned: { label: "Planned", className: "border-line-bright text-ink-faint" },
+  production: { label: "In daily use", className: "border-data/40 text-data" },
+  delivered: { label: "Delivered", className: "border-signal/40 text-signal" },
 };
 
 const PROJECTS: Project[] = [
   {
     n: "01",
-    title: "User Access Review Engine",
-    status: "building",
+    title: "This website",
+    status: "live",
+    context: "My own business site",
     problem:
-      "Quarterly access reviews arrive as inconsistent exports from a dozen systems. The format fights the reviewer, so the reviewer rubber-stamps — and the control becomes theatre.",
+      "A lot of small businesses pay a monthly site-builder fee for a site that loads slowly and looks like everyone else's — or put off having one at all.",
     approach:
-      "Normalise heterogeneous exports into one schema, reconcile against the HR roster, and emit a reviewer-ready exception report: terminated users with live accounts, orphaned credentials, privilege creep, and dormant admin access. The reviewer sees only what actually needs a decision.",
-    stack: ["Python", "pandas", "SQL", "Pydantic"],
+      "Custom-designed and prerendered to static pages, so it loads almost instantly on any phone. Hosted on Cloudflare's free tier — the only running cost is the domain name. The bill check above runs entirely in your browser.",
+    stack: ["Next.js", "React", "Tailwind CSS", "Cloudflare Pages"],
   },
   {
     n: "02",
-    title: "Segregation-of-Duties Conflict Engine",
-    status: "building",
+    title: "Automated report delivery",
+    status: "production",
+    context: "Current ERP & reporting role",
     problem:
-      "ERP role assignments accumulate quietly until one person can create a vendor, approve it, and pay it. Nobody granted that combination — it assembled itself over four years of job changes.",
+      "Recurring reports that only went out when someone remembered to run them, export them, and email them — and each manager needed a slightly different version.",
     approach:
-      "A conflict matrix evaluated over synthetic ERP role and permission data, resolving transitive access through nested roles and inherited groups. Conflicts are ranked by whether a mitigating control already covers them, so the output is a work queue rather than a wall of noise.",
-    stack: ["Python", "NetworkX", "SQL"],
+      "Reports built directly on the ERP database and delivered by data-driven subscriptions. Each person gets their own filtered version on schedule, with nobody pressing a button.",
+    stack: ["Sage X3", "SQL Server", "SSRS", "Crystal Reports"],
   },
   {
     n: "03",
-    title: "Benford & Anomaly Suite",
-    status: "planned",
+    title: "Accounting process automation",
+    status: "delivered",
+    context: "$1B+ insurance company",
     problem:
-      "Fraud hides in populations far too large to sample by hand, and manual sampling finds what it happens to land on rather than what is actually wrong.",
+      "Recurring accounting work held together by manual steps and spreadsheets — slow, and easy to get wrong under a deadline.",
     approach:
-      "Leading-digit conformity testing, duplicate detection, approval-threshold split detection, and round-number bias — run against a public procurement dataset so the whole thing is reproducible by anyone who wants to check the maths.",
-    stack: ["Python", "scipy", "Plotly"],
+      "An end-to-end automated process that pulls the data, applies the business rules, and produces what the team used to assemble by hand, with checks along the way so errors surface instead of slipping through.",
+    stack: ["Python", "SQL Server"],
   },
   {
     n: "04",
-    title: "Document OCR & Signature Verification",
-    status: "planned",
+    title: "Transaction investigation",
+    status: "delivered",
+    context: "Fortune 1000 company",
     problem:
-      "Signed evidence arrives as scans. Verifying that the right person signed the right document is manual, slow, and the first thing dropped when a deadline compresses.",
+      "Suspected losses buried in far more transactions than anyone could review by hand.",
     approach:
-      "OCR extraction with signature-region detection, writing structured results and confidence scores to SQL. Anything below threshold routes to a human rather than being silently accepted — the AI is a filter, not the decision-maker.",
-    stack: ["Python", "OpenCV", "Tesseract"],
-  },
-  {
-    n: "05",
-    title: "cash-trader",
-    status: "live",
-    problem:
-      "An autonomous system that moves money needs to be structurally unable to malfunction, not merely unlikely to. This is here as engineering evidence, not as a trading pitch.",
-    approach:
-      "Strategy code is architecturally forbidden from importing the broker or the ledger; a risk gate is the sole path to execution. Settled-cash accounting, idempotent order IDs that survive restarts, latching breakers, a stale-data guard, and every rule outcome for every proposed order written to an audit table. Backtests run the identical live stack.",
-    stack: ["Python", "SQLite", "pytest", "Alpaca API"],
+      "Pulled the data together with SQL, used Python to find the patterns, and presented the findings in Power BI so leadership could see exactly where the money went.",
+    stack: ["SQL", "Python", "Power BI"],
   },
 ];
 
@@ -82,11 +77,11 @@ export default function Work() {
           eyebrow="Work"
           title={
             <>
-              Built on synthetic data, so you can{" "}
-              <span className="text-signal">actually see it</span>.
+              Real projects,{" "}
+              <span className="text-signal">described plainly</span>.
             </>
           }
-          lede="My strongest production work sits behind client NDAs and will not appear on a public site. So these are reconstructions: same techniques, same architecture, fabricated or public data. Status is marked honestly — some are running, some are not built yet."
+          lede="Client work stays confidential, so these describe what was built without naming who it was for. The first one you're looking at right now."
         />
 
         <div className="mt-14 space-y-px overflow-hidden rounded-2xl border border-line bg-line">
@@ -114,7 +109,11 @@ export default function Work() {
                       </span>
                     </div>
 
-                    <h3 className="mt-4 font-display text-[1.6rem] leading-tight font-semibold tracking-[-0.02em] text-ink transition-colors duration-500 group-hover:text-signal lg:text-[1.9rem]">
+                    <p className="mt-4 font-mono text-[0.7rem] tracking-[0.14em] text-ink-faint uppercase">
+                      {p.context}
+                    </p>
+
+                    <h3 className="mt-2 font-display text-[1.6rem] leading-tight font-semibold tracking-[-0.02em] text-ink transition-colors duration-500 group-hover:text-signal lg:text-[1.9rem]">
                       {p.title}
                     </h3>
 
@@ -131,8 +130,8 @@ export default function Work() {
                   </div>
 
                   <div className="space-y-5">
-                    <Block label="Problem" body={p.problem} />
-                    <Block label="Approach" body={p.approach} />
+                    <Block label="The problem" body={p.problem} />
+                    <Block label="What I built" body={p.approach} />
                   </div>
                 </div>
 

@@ -10,63 +10,62 @@ const CREDENTIALS = [
 ];
 
 const TOOLS = [
-  "Python",
-  "SQL",
-  "PowerShell",
-  "R",
-  "Power BI",
-  "Tableau",
-  "ACL",
-  "Arbutus",
-  "Workiva",
-  "SAP data",
-  "Salesforce",
   "Excel",
+  "Power BI",
+  "SQL Server",
+  "SSRS",
+  "Crystal Reports",
+  "Sage X3",
+  "Python",
+  "PowerShell",
+  "Next.js",
+  "React",
+  "Tailwind CSS",
+  "Cloudflare",
 ];
 
 export default function About() {
   return (
     <section id="about" className="relative py-24 lg:py-36">
       <div className="mx-auto max-w-6xl px-6 lg:px-10">
-        <SectionHeading index="04" eyebrow="About" title="Who you'd actually be working with." />
+        <SectionHeading index="05" eyebrow="About" title="Who you'd actually be working with." />
 
         <div className="mt-12 grid gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
           <div className="space-y-6 text-[1.02rem] leading-relaxed text-ink-dim">
             <Reveal>
               <p>
                 I spent three years at a data analytics and IT audit consultancy
-                building automation for organisations where getting it wrong is
-                expensive — end-to-end accounting automation for a{" "}
-                <span className="text-ink">billion-dollar insurer</span>, a
-                data-driven fraud investigation for a{" "}
-                <span className="text-ink">Fortune 1000</span> chain, and
-                segregation-of-duties and access-review programmes across
-                multiple clients. I scoped the engagements, drafted the
-                statements of work, managed the client relationships, and wrote
-                the code.
+                building automation for organisations where mistakes are
+                expensive — including end-to-end accounting automation for a{" "}
+                <span className="text-ink">billion-dollar insurer</span> and a
+                data-driven investigation for a{" "}
+                <span className="text-ink">Fortune 1000</span> company. I scoped
+                the projects, managed the client relationships, and wrote the
+                code.
               </p>
             </Reveal>
             <Reveal delay={0.07}>
               <p>
-                Today I work in ERP systems and reporting full time, and build
-                audit automation for a large insurance broker alongside it.
+                Today I work full time in ERP systems and reporting, and take on
+                contract projects for{" "}
+                <span className="text-ink">small and mid-sized businesses</span>{" "}
+                — the companies that have the same problems as the big ones, but
+                not a department to throw at them.
               </p>
             </Reveal>
             <Reveal delay={0.14}>
               <p>
-                What I care about is the part most automation skips:{" "}
-                <span className="text-ink">proving what it did</span>. Anyone can
-                write a script that produces a number. A control that cannot
-                produce its own evidence isn&apos;t a control — it&apos;s a
-                number you have to take on faith, which is exactly what an
-                auditor is not allowed to do.
+                My audit background shapes how I build:{" "}
+                <span className="text-ink">everything checks its own work</span>.
+                If a report doesn&apos;t tie out or an automation hits something
+                unexpected, it tells you instead of quietly getting it wrong. And
+                you deal with me directly — no account managers, no handoffs.
               </p>
             </Reveal>
             <Reveal delay={0.2}>
               <p className="font-mono text-[0.8rem] text-ink-faint">
-                Based in Chattanooga, TN — where five of the six largest
-                employers carry a permanent controls burden. Working locally and
-                remotely.
+                Based in Chattanooga, TN. Glad to meet in person locally, and
+                working remotely with businesses anywhere.
               </p>
             </Reveal>
           </div>
@@ -122,9 +121,9 @@ export default function About() {
             {/* Swappable framing block — change this headline and the CTA
                 below to pivot between client-facing and role-facing. */}
             <h2 className="mt-6 max-w-4xl font-display text-[clamp(2rem,5vw,3.6rem)] leading-[1.04] font-semibold tracking-[-0.03em] text-ink">
-              If a control in your shop still runs on{" "}
-              <span className="text-signal display-glow">spreadsheets and hope</span>
-              , let&apos;s talk about it.
+              If your team spends hours on work a computer{" "}
+              <span className="text-signal display-glow">should be doing</span>
+              , let&apos;s talk.
             </h2>
           </Reveal>
           <Reveal delay={0.12}>
