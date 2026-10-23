@@ -21,7 +21,10 @@ export default function Footer() {
           <span>I</span>
         </div>
 
-        <div className="flex items-center gap-5 font-mono text-[0.7rem] text-ink-faint">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[0.7rem] text-ink-faint">
+          <a href="/portfolio" className="transition-colors hover:text-signal">
+            Portfolio
+          </a>
           <a
             href="https://github.com/tgh99158"
             className="transition-colors hover:text-signal"

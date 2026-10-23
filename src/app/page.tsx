@@ -5,6 +5,7 @@ import ExceptionFinder from "@/components/ExceptionFinder";
 import Work from "@/components/Work";
 import Process from "@/components/Process";
 import About from "@/components/About";
+import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
 export default function Home() {
@@ -23,6 +24,15 @@ export default function Home() {
         <Process />
         <div className="rule-fade mx-auto h-px max-w-6xl" />
         <About />
+        <Contact
+          headline={
+            <>
+              If your reporting, controls, or busywork still run on{" "}
+              <span className="text-signal display-glow">spreadsheets and hope</span>
+              , let&apos;s talk.
+            </>
+          }
+        />
       </main>
       <Footer />
     </>

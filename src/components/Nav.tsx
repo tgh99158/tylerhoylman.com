@@ -2,15 +2,24 @@
 
 import { useEffect, useState } from "react";
 
-const LINKS = [
+type NavLink = { href: string; label: string };
+
+const HOME_LINKS: NavLink[] = [
   { href: "#capabilities", label: "Capabilities" },
   { href: "#demo", label: "Demo" },
   { href: "#work", label: "Work" },
   { href: "#process", label: "Process" },
-  { href: "#about", label: "About" },
+  { href: "/portfolio", label: "About" },
 ];
 
-export default function Nav() {
+/** `logoHref` is "#top" on the homepage and "/" everywhere else. */
+export default function Nav({
+  links = HOME_LINKS,
+  logoHref = "#top",
+}: {
+  links?: NavLink[];
+  logoHref?: string;
+}) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -31,7 +40,7 @@ export default function Nav() {
     >
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 lg:px-10">
         <a
-          href="#top"
+          href={logoHref}
           className="group flex items-center gap-3 font-mono text-[0.78rem] tracking-[0.2em] uppercase"
         >
           <span className="relative flex h-6 w-6 items-center justify-center">
@@ -42,7 +51,7 @@ export default function Nav() {
         </a>
 
         <div className="hidden items-center gap-8 md:flex">
-          {LINKS.map((l) => (
+          {links.map((l) => (
             <a
               key={l.href}
               href={l.href}
@@ -82,7 +91,7 @@ export default function Nav() {
       {open && (
         <div className="border-t border-line bg-void/95 backdrop-blur-xl md:hidden">
           <div className="flex flex-col px-6 py-4">
-            {[...LINKS, { href: "#contact", label: "Contact" }].map((l) => (
+            {[...links, { href: "#contact", label: "Contact" }].map((l) => (
               <a
                 key={l.href}
                 href={l.href}

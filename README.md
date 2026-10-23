@@ -9,8 +9,19 @@ the whole market. The "Sound familiar?" strip mixes small-business and
 finance/compliance pain points, each capability card carries items for both,
 and websites sit beneath the four A's as a small-business add-on.
 
-Page order: Hero → Capabilities → live bill-check demo → Work (client work,
-then "In the lab") → How it works → About/Contact.
+Two pages:
+
+- **`/`** — the client-facing homepage. Hero → Capabilities → live bill-check
+  demo → Work (client work, then "In the lab") → How it works → About (a
+  single link card to `/portfolio`) → Contact.
+- **`/portfolio`** — the background page, linked from the resume and from the
+  homepage About card. Hero with quick facts → About → Experience timeline →
+  the same demo and Work sections → Skills → Education & certifications →
+  Contact. Written neutrally ("a role or a project") because both employers
+  and clients land on it.
+
+Experience on `/portfolio` mirrors the resume (titles, dates, bullets) —
+update `src/components/portfolio/Experience.tsx` when the resume changes.
 
 ## Stack
 
@@ -65,9 +76,9 @@ everything rather than leaving the page blank below the fold.
 
 ## Swapping the framing
 
-The client-vs-employer pivot is one block, in `About.tsx` under the `#contact`
-heading — the `<h2>` and the CTA row beneath it. Change those two and the rest
-of the site reads correctly for either audience.
+The contact headline is a prop on `<Contact>` in each page file
+(`src/app/page.tsx`, `src/app/portfolio/page.tsx`). Change it there to pivot
+either page's pitch without touching anything else.
 
 ## Content honesty
 

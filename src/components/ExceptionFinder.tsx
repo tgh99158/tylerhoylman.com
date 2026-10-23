@@ -87,7 +87,7 @@ const money = (n: number) =>
 
 type Status = "idle" | "running" | "done";
 
-export default function ExceptionFinder() {
+export default function ExceptionFinder({ index = "02" }: { index?: string }) {
   const [status, setStatus] = useState<Status>("idle");
   const [cursor, setCursor] = useState(-1); // index currently being tested
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -137,7 +137,7 @@ export default function ExceptionFinder() {
     <section id="demo" className="relative py-24 lg:py-36">
       <div className="mx-auto max-w-6xl px-6 lg:px-10">
         <SectionHeading
-          index="02"
+          index={index}
           eyebrow="Live demo"
           title={
             <>

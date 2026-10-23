@@ -54,6 +54,18 @@ const PROJECTS: Project[] = [
   },
   {
     n: "02",
+    title: "Pricing analytics",
+    status: "delivered",
+    context: "Global restaurant chain",
+    disciplines: ["Analytics"],
+    problem:
+      "Pricing decisions across hundreds of locations, each facing different competitors and different customer traffic.",
+    approach:
+      "Data-driven pricing models built from competitor analysis, customer traffic modeling, and forecasting in Python and SQL, with Tableau and Power BI dashboards to support the pricing calls.",
+    stack: ["Python", "SQL", "Tableau", "Power BI"],
+  },
+  {
+    n: "03",
     title: "Automated report delivery",
     status: "production",
     context: "Current ERP & reporting role",
@@ -65,7 +77,7 @@ const PROJECTS: Project[] = [
     stack: ["Sage X3", "SQL Server", "SSRS", "Crystal Reports"],
   },
   {
-    n: "03",
+    n: "04",
     title: "Accounting process automation",
     status: "delivered",
     context: "$1B+ insurance company",
@@ -77,7 +89,7 @@ const PROJECTS: Project[] = [
     stack: ["Python", "SQL Server"],
   },
   {
-    n: "04",
+    n: "05",
     title: "This website",
     status: "live",
     context: "My own business site",
@@ -125,12 +137,12 @@ const LAB: LabProject[] = [
   },
 ];
 
-export default function Work() {
+export default function Work({ index = "03" }: { index?: string }) {
   return (
     <section id="work" className="relative py-24 lg:py-36">
       <div className="mx-auto max-w-6xl px-6 lg:px-10">
         <SectionHeading
-          index="03"
+          index={index}
           eyebrow="Work"
           title={
             <>
