@@ -46,10 +46,20 @@ npm run build
 
 ## Deploy (Cloudflare Pages, ~$0)
 
-Connect the repo and set:
+The Pages project is a **Direct Upload** project (not Git-connected), so
+publishing runs through GitHub Actions: `.github/workflows/deploy.yml` builds
+the static export and runs `wrangler pages deploy out` on every push to `main`
+(or manually from the Actions tab via "Run workflow").
 
-- **Build command** — `npm run build`
-- **Output directory** — `out`
+One-time setup in GitHub → Settings → Secrets and variables → Actions:
+
+- Secret `CLOUDFLARE_API_TOKEN` — custom token with Account › Cloudflare Pages › Edit
+- Secret `CLOUDFLARE_ACCOUNT_ID`
+- Variable `CLOUDFLARE_PROJECT_NAME` — the Pages project that serves tylerhoylman.com
+
+Until those exist the workflow skips the deploy rather than failing. For a
+manual deploy, drag the contents of `out/` into the project in the Cloudflare
+dashboard.
 
 Cloudflare Pages allows commercial use on the free tier with unlimited
 bandwidth. Vercel's Hobby tier does not permit commercial use, which matters

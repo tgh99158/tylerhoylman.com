@@ -1,0 +1,62 @@
+# Builds the static export and publishes it to the existing Cloudflare Pages
+# (Direct Upload) project on every push to main.
+#
+# One-time setup in GitHub → Settings → Secrets and variables → Actions:
+#   Secrets:   CLOUDFLARE_API_TOKEN   (custom token: Account › Cloudflare Pages › Edit)
+#              CLOUDFLARE_ACCOUNT_ID
+#   Variables: CLOUDFLARE_PROJECT_NAME (the Pages project that has tylerhoylman.com
+#              under Custom domains)
+#
+# Until all three are set, the workflow skips the deploy instead of failing.
+# Docs: https://developers.cloudflare.com/pages/how-to/use-direct-upload-with-continuous-integration
+
+name: Deploy to Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: cloudflare-pages-deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Build and deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: write
+    env:
+      READY: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' && vars.CLOUDFLARE_PROJECT_NAME != '' }}
+    steps:
+      - name: Skip until Cloudflare settings exist
+        if: env.READY != 'true'
+        run: echo "::notice::Cloudflare secrets or CLOUDFLARE_PROJECT_NAME not set yet; skipping deploy."
+
+      - name: Checkout
+        if: env.READY == 'true'
+        uses: actions/checkout@v6
+
+      - name: Set up Node
+        if: env.READY == 'true'
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Build
+        if: env.READY == 'true'
+        run: |
+          npm ci
+          npm run build
+
+      - name: Deploy
+        if: env.READY == 'true'
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy out --project-name=${{ vars.CLOUDFLARE_PROJECT_NAME }} --branch=main
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
