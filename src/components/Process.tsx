@@ -38,7 +38,7 @@ export default function Process() {
               <span className="text-signal">clear price</span>.
             </>
           }
-          lede="Project-based contract work, scoped up front. You don't need to know what the solution is called — just what's slowing you down."
+          lede="Project-based contract work, scoped up front — whether it's a single dashboard or an ongoing controls program. You don't need to know what the solution is called, just what's slowing you down."
         />
 
         <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">

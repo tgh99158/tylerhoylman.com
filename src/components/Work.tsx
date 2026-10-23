@@ -2,42 +2,62 @@
 
 import { Reveal, SectionHeading } from "./ui";
 
-type Status = "live" | "production" | "delivered";
+type Status = "live" | "production" | "delivered" | "building" | "planned";
+type Discipline = "Audit" | "Analytics" | "Automation" | "AI" | "Web";
 
 type Project = {
   n: string;
   title: string;
   status: Status;
   context: string;
+  disciplines: Discipline[];
   problem: string;
   approach: string;
   stack: string[];
-  href?: string;
+};
+
+type LabProject = {
+  title: string;
+  status: Status;
+  discipline: Discipline;
+  body: string;
 };
 
 const STATUS_META: Record<Status, { label: string; className: string }> = {
   live: { label: "Live", className: "border-pass/40 text-pass" },
   production: { label: "In daily use", className: "border-data/40 text-data" },
   delivered: { label: "Delivered", className: "border-signal/40 text-signal" },
+  building: { label: "In build", className: "border-signal/40 text-signal" },
+  planned: { label: "Planned", className: "border-line-bright text-ink-faint" },
+};
+
+const DISCIPLINE_COLOR: Record<Discipline, string> = {
+  Audit: "text-signal",
+  Analytics: "text-data",
+  Automation: "text-pass",
+  AI: "text-ai",
+  Web: "text-ink-dim",
 };
 
 const PROJECTS: Project[] = [
   {
     n: "01",
-    title: "This website",
-    status: "live",
-    context: "My own business site",
+    title: "Fraud analytics investigation",
+    status: "delivered",
+    context: "Fortune 1000 company",
+    disciplines: ["Analytics", "Audit"],
     problem:
-      "A lot of small businesses pay a monthly site-builder fee for a site that loads slowly and looks like everyone else's — or put off having one at all.",
+      "Suspected losses buried in far more transactions than anyone could review by hand.",
     approach:
-      "Custom-designed and prerendered to static pages, so it loads almost instantly on any phone. Hosted on Cloudflare's free tier — the only running cost is the domain name. The bill check above runs entirely in your browser.",
-    stack: ["Next.js", "React", "Tailwind CSS", "Cloudflare Pages"],
+      "Pulled the data together with SQL, used Python to find the patterns, and presented the findings in Power BI so leadership could see exactly where the money went.",
+    stack: ["SQL", "Python", "Power BI"],
   },
   {
     n: "02",
     title: "Automated report delivery",
     status: "production",
     context: "Current ERP & reporting role",
+    disciplines: ["Analytics", "Automation"],
     problem:
       "Recurring reports that only went out when someone remembered to run them, export them, and email them — and each manager needed a slightly different version.",
     approach:
@@ -49,6 +69,7 @@ const PROJECTS: Project[] = [
     title: "Accounting process automation",
     status: "delivered",
     context: "$1B+ insurance company",
+    disciplines: ["Automation", "Audit"],
     problem:
       "Recurring accounting work held together by manual steps and spreadsheets — slow, and easy to get wrong under a deadline.",
     approach:
@@ -57,14 +78,50 @@ const PROJECTS: Project[] = [
   },
   {
     n: "04",
-    title: "Transaction investigation",
-    status: "delivered",
-    context: "Fortune 1000 company",
+    title: "This website",
+    status: "live",
+    context: "My own business site",
+    disciplines: ["Web"],
     problem:
-      "Suspected losses buried in far more transactions than anyone could review by hand.",
+      "A lot of small businesses pay a monthly site-builder fee for a site that loads slowly and looks like everyone else's — or put off having one at all.",
     approach:
-      "Pulled the data together with SQL, used Python to find the patterns, and presented the findings in Power BI so leadership could see exactly where the money went.",
-    stack: ["SQL", "Python", "Power BI"],
+      "Custom-designed and prerendered to static pages, so it loads almost instantly on any phone. Hosted on Cloudflare's free tier — the only running cost is the domain name. The bill check above runs entirely in your browser.",
+    stack: ["Next.js", "React", "Tailwind CSS", "Cloudflare Pages"],
+  },
+];
+
+/* Reconstructions and side projects — synthetic or public data, status marked
+   honestly. Kept compact so they read as range, not as the headline. */
+const LAB: LabProject[] = [
+  {
+    title: "User Access Review Engine",
+    status: "building",
+    discipline: "Audit",
+    body: "Normalises access exports from many systems against the HR roster and emits a reviewer-ready exception report — terminated users, orphaned accounts, privilege creep.",
+  },
+  {
+    title: "Segregation-of-Duties Conflict Engine",
+    status: "building",
+    discipline: "Audit",
+    body: "Resolves nested ERP roles into effective access and ranks conflicts by whether a mitigating control already covers them, so the output is a work queue.",
+  },
+  {
+    title: "Benford & Anomaly Suite",
+    status: "planned",
+    discipline: "Analytics",
+    body: "Leading-digit conformity, duplicate detection, threshold splits, and round-number bias on a public procurement dataset, reproducible end to end.",
+  },
+  {
+    title: "Document OCR & Signature Verification",
+    status: "planned",
+    discipline: "AI",
+    body: "Extracts scanned evidence into SQL with confidence scores; anything below threshold routes to a person instead of being silently accepted.",
+  },
+  {
+    title: "cash-trader",
+    status: "live",
+    discipline: "Automation",
+    body: "An autonomous system that moves money, built to be structurally unable to misbehave — a single risk gate, idempotent orders, and every decision logged to an audit table.",
   },
 ];
 
@@ -81,7 +138,7 @@ export default function Work() {
               <span className="text-signal">described plainly</span>.
             </>
           }
-          lede="Client work stays confidential, so these describe what was built without naming who it was for. The first one you're looking at right now."
+          lede="Client work stays confidential, so these describe what was built without naming who it was for. Below them are reconstructions and side projects on synthetic or public data, with status marked honestly."
         />
 
         <div className="mt-14 space-y-px overflow-hidden rounded-2xl border border-line bg-line">
@@ -111,6 +168,13 @@ export default function Work() {
 
                     <p className="mt-4 font-mono text-[0.7rem] tracking-[0.14em] text-ink-faint uppercase">
                       {p.context}
+                      <span className="mx-2 text-line-bright">/</span>
+                      {p.disciplines.map((d, di) => (
+                        <span key={d} className={DISCIPLINE_COLOR[d]}>
+                          {di > 0 && <span className="text-ink-faint"> · </span>}
+                          {d}
+                        </span>
+                      ))}
                     </p>
 
                     <h3 className="mt-2 font-display text-[1.6rem] leading-tight font-semibold tracking-[-0.02em] text-ink transition-colors duration-500 group-hover:text-signal lg:text-[1.9rem]">
@@ -143,6 +207,54 @@ export default function Work() {
             </Reveal>
           ))}
         </div>
+
+        {/* ---- In the lab ---------------------------------------------- */}
+        <Reveal delay={0.1}>
+          <div className="mt-14">
+            <div className="font-mono text-[0.64rem] tracking-[0.22em] text-ink-faint uppercase">
+              In the lab
+            </div>
+            <div className="mt-5 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-2 lg:grid-cols-3">
+              {LAB.map((l) => (
+                <article
+                  key={l.title}
+                  className="bg-surface p-6 transition-colors duration-500 hover:bg-surface-2"
+                >
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span
+                      className={`rounded-full border px-2 py-0.5 font-mono text-[0.58rem] tracking-[0.16em] uppercase ${STATUS_META[l.status].className}`}
+                    >
+                      {STATUS_META[l.status].label}
+                    </span>
+                    <span
+                      className={`font-mono text-[0.62rem] tracking-[0.14em] uppercase ${DISCIPLINE_COLOR[l.discipline]}`}
+                    >
+                      {l.discipline}
+                    </span>
+                  </div>
+                  <h3 className="mt-3 font-display text-[1.1rem] font-semibold tracking-tight text-ink">
+                    {l.title}
+                  </h3>
+                  <p className="mt-2 text-[0.85rem] leading-relaxed text-ink-faint">{l.body}</p>
+                </article>
+              ))}
+              <a
+                href="https://github.com/tgh99158"
+                className="group flex flex-col justify-between bg-surface p-6 transition-colors duration-500 hover:bg-surface-2"
+              >
+                <span className="font-mono text-[0.62rem] tracking-[0.14em] text-ink-faint uppercase">
+                  Code
+                </span>
+                <span className="mt-3 font-display text-[1.1rem] font-semibold tracking-tight text-ink transition-colors duration-300 group-hover:text-signal">
+                  More on GitHub{" "}
+                  <span aria-hidden="true" className="inline-block transition-transform duration-300 group-hover:translate-x-1">
+                    →
+                  </span>
+                </span>
+              </a>
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

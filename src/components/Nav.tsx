@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 const LINKS = [
-  { href: "#services", label: "Services" },
+  { href: "#capabilities", label: "Capabilities" },
   { href: "#demo", label: "Demo" },
   { href: "#work", label: "Work" },
   { href: "#process", label: "Process" },

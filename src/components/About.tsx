@@ -10,18 +10,21 @@ const CREDENTIALS = [
 ];
 
 const TOOLS = [
-  "Excel",
-  "Power BI",
   "SQL Server",
+  "Python",
+  "Power BI",
+  "Tableau",
+  "Excel",
   "SSRS",
   "Crystal Reports",
   "Sage X3",
-  "Python",
+  "SAP data",
+  "ACL",
+  "Arbutus",
+  "Workiva",
+  "R",
   "PowerShell",
   "Next.js",
-  "React",
-  "Tailwind CSS",
-  "Cloudflare",
 ];
 
 export default function About() {
@@ -35,22 +38,24 @@ export default function About() {
             <Reveal>
               <p>
                 I spent three years at a data analytics and IT audit consultancy
-                building automation for organisations where mistakes are
-                expensive — including end-to-end accounting automation for a{" "}
-                <span className="text-ink">billion-dollar insurer</span> and a
-                data-driven investigation for a{" "}
-                <span className="text-ink">Fortune 1000</span> company. I scoped
-                the projects, managed the client relationships, and wrote the
-                code.
+                building analytics and automation for organisations where
+                mistakes are expensive — end-to-end accounting automation for a{" "}
+                <span className="text-ink">billion-dollar insurer</span>, a
+                data-driven fraud investigation for a{" "}
+                <span className="text-ink">Fortune 1000</span> company, and
+                segregation-of-duties and access-review work across multiple
+                clients. I scoped the engagements, managed the client
+                relationships, and wrote the code.
               </p>
             </Reveal>
             <Reveal delay={0.07}>
               <p>
                 Today I work full time in ERP systems and reporting, and take on
-                contract projects for{" "}
+                contract projects alongside it — for finance and compliance teams,
+                and for{" "}
                 <span className="text-ink">small and mid-sized businesses</span>{" "}
-                — the companies that have the same problems as the big ones, but
-                not a department to throw at them.
+                that have the same problems as the big ones but not a department
+                to throw at them.
               </p>
             </Reveal>
             <Reveal delay={0.14}>
@@ -121,8 +126,8 @@ export default function About() {
             {/* Swappable framing block — change this headline and the CTA
                 below to pivot between client-facing and role-facing. */}
             <h2 className="mt-6 max-w-4xl font-display text-[clamp(2rem,5vw,3.6rem)] leading-[1.04] font-semibold tracking-[-0.03em] text-ink">
-              If your team spends hours on work a computer{" "}
-              <span className="text-signal display-glow">should be doing</span>
+              If your reporting, controls, or busywork still run on{" "}
+              <span className="text-signal display-glow">spreadsheets and hope</span>
               , let&apos;s talk.
             </h2>
           </Reveal>

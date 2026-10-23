@@ -15,11 +15,12 @@ const R_DASH = 150;
 const R_NODE = 140;
 const R_INNER = 58;
 
-/** The three services, evenly spaced: top, lower right, lower left. */
+/** Cardinal points, in render order N → E → S → W. */
 const POINTS = [
-  { key: "reporting", angle: -90 },
-  { key: "automation", angle: 30 },
-  { key: "websites", angle: 150 },
+  { key: "audit", rest: "UDIT", angle: -90 },
+  { key: "analytics", rest: "NALYTICS", angle: 0 },
+  { key: "automation", rest: "UTOMATION", angle: 90 },
+  { key: "ai", rest: "I", angle: 180 },
 ];
 
 /** Rounded so server and client serialise byte-identical SVG attributes —
@@ -109,7 +110,7 @@ export default function CompassMark({ className = "" }: { className?: string }) 
           {/* Soft core glow */}
           <circle cx={C} cy={C} r={R_INNER + 40} fill="url(#core)" />
 
-          {/* Radar sweep — the dial is always checking */}
+          {/* Radar sweep — the "scanning for exceptions" motion */}
           <g
             className="origin-center motion-safe:animate-[drift_14s_linear_infinite]"
             style={{ transformOrigin: `${C}px ${C}px` }}
@@ -219,21 +220,22 @@ export default function CompassMark({ className = "" }: { className?: string }) 
       </motion.div>
 
       {/* Labels live in HTML, not SVG — real font control, real kerning,
-          and the index can carry the accent colour. */}
-      <Label className="left-1/2 top-0 -translate-x-1/2" n="01" text="REPORTING" />
-      <Label className="right-0 bottom-[9%] text-right" n="02" text="AUTOMATION" />
-      <Label className="left-0 bottom-[9%]" n="03" text="WEBSITES" />
+          and the leading A can carry the accent colour. */}
+      <Label className="left-1/2 top-0 -translate-x-1/2" rest="UDIT" />
+      <Label className="right-0 top-1/2 -translate-y-1/2" rest="NALYTICS" />
+      <Label className="bottom-0 left-1/2 -translate-x-1/2" rest="UTOMATION" />
+      <Label className="left-0 top-1/2 -translate-y-1/2" rest="I" />
     </div>
   );
 }
 
-function Label({ n, text, className }: { n: string; text: string; className: string }) {
+function Label({ rest, className }: { rest: string; className: string }) {
   return (
     <span
-      className={`absolute font-mono text-[0.6rem] font-medium tracking-[0.28em] whitespace-nowrap sm:text-[0.7rem] ${className}`}
+      className={`absolute font-mono text-[0.6rem] font-medium tracking-[0.28em] sm:text-[0.7rem] ${className}`}
     >
-      <span className="text-signal">{n}</span>{" "}
-      <span className="text-ink-faint">{text}</span>
+      <span className="text-signal">A</span>
+      <span className="text-ink-faint">{rest}</span>
     </span>
   );
 }

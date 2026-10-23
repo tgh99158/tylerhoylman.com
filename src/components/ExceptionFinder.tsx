@@ -138,14 +138,14 @@ export default function ExceptionFinder() {
       <div className="mx-auto max-w-6xl px-6 lg:px-10">
         <SectionHeading
           index="02"
-          eyebrow="See it work"
+          eyebrow="Live demo"
           title={
             <>
-              Automation you can watch,{" "}
+              Analytics you can watch,{" "}
               <span className="text-signal">right in your browser</span>.
             </>
           }
-          lede="Fourteen sample vendor bills, four automatic checks. Press run and watch it review each one — the kind of check that catches a double-paid invoice before the money leaves. Set it up once and it runs every week without anyone remembering to."
+          lede="Fourteen sample vendor bills, four automated tests. Press run and watch it work through them. For a small business, it's the check that catches a double-paid invoice before the money leaves. For an audit team, it's the same logic run across the full ledger, with every result logged."
         />
 
         <Reveal delay={0.1}>
@@ -347,8 +347,9 @@ export default function ExceptionFinder() {
         <Reveal delay={0.16}>
           <p className="mt-6 max-w-2xl font-mono text-[0.72rem] leading-relaxed text-ink-faint">
             Sample data — every problem above was planted on purpose. In a real
-            setup, checks like these run on your actual bills or orders on a
-            schedule, and send you a short list of what needs a second look.
+            setup, the same tests run on a schedule against the full population
+            of bills, orders, or journal entries, write every result to a table
+            you can query, and send a short list of what needs a second look.
           </p>
         </Reveal>
       </div>

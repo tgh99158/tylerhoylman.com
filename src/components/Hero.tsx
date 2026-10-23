@@ -5,16 +5,15 @@ import CompassMark from "./CompassMark";
 import GridField from "./GridField";
 import { Magnetic } from "./ui";
 
-/** One line per service: automation → reporting → websites. */
-const HEADLINE: { words: string[]; accent?: boolean }[] = [
-  { words: ["Less", "busywork."] },
-  { words: ["Better", "numbers."] },
-  { words: ["More", "customers."], accent: true },
+/** Two lines: analytics + audit, then automation. */
+const HEADLINE: { word: string; accent?: boolean }[][] = [
+  [{ word: "Numbers" }, { word: "you" }, { word: "can" }, { word: "trust.", accent: true }],
+  [{ word: "Work" }, { word: "that" }, { word: "runs" }, { word: "itself." }],
 ];
 
 const PROOF = [
   { stat: "$1B+", label: "Insurer — accounting automation delivered end to end" },
-  { stat: "F1000", label: "Fortune 1000 — data investigation with SQL, Python, Power BI" },
+  { stat: "F1000", label: "Fortune 1000 — fraud investigation led with SQL, Python, Power BI" },
   { stat: "ERP", label: "Daily reporting work in Sage X3, SQL Server, SSRS, Crystal" },
   { stat: "MSBA", label: "UGA Terry College of Business — Business Analytics" },
 ];
@@ -46,25 +45,25 @@ export default function Hero() {
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
               className="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[0.7rem] tracking-[0.28em] uppercase"
             >
-              <span className="text-signal">Reporting</span>
+              <span className="text-signal">Audit</span>
+              <Dot />
+              <span className="text-signal">Analytics</span>
               <Dot />
               <span className="text-signal">Automation</span>
               <Dot />
-              <span className="text-signal">Websites</span>
-              <Dot />
-              <span className="text-ink-faint">For small business</span>
+              <span className="text-signal">AI</span>
             </motion.div>
 
-            <h1 className="mt-7 font-display text-[clamp(2.5rem,6.4vw,4.75rem)] leading-[1.02] font-semibold tracking-[-0.035em]">
+            <h1 className="mt-7 font-display text-[clamp(2.3rem,4.6vw,3.4rem)] leading-[1.04] font-semibold tracking-[-0.035em]">
               {HEADLINE.map((line, li) => (
                 <span key={li} className="block">
-                  {line.words.map((word, wi) => {
-                    const i = li * 2 + wi;
+                  {line.map((w, wi) => {
+                    const i = li * 4 + wi;
                     return (
                       <span key={wi} className="inline-block overflow-hidden pb-[0.08em]">
                         <motion.span
                           className={`inline-block ${
-                            line.accent ? "text-signal display-glow" : "text-ink"
+                            w.accent ? "text-signal display-glow" : "text-ink"
                           }`}
                           initial={reduced ? { opacity: 0 } : { y: "108%" }}
                           animate={reduced ? { opacity: 1 } : { y: 0 }}
@@ -74,9 +73,9 @@ export default function Hero() {
                             ease: [0.22, 1, 0.36, 1],
                           }}
                         >
-                          {word}
+                          {w.word}
                         </motion.span>
-                        {wi < line.words.length - 1 && (
+                        {wi < line.length - 1 && (
                           <span className="inline-block">&nbsp;</span>
                         )}
                       </span>
@@ -92,10 +91,11 @@ export default function Hero() {
               transition={{ duration: 0.7, delay: 0.72 }}
               className="mt-8 max-w-xl text-[1.06rem] leading-relaxed text-ink-dim"
             >
-              I help small and mid-sized businesses get reports they can trust,
-              automate the repetitive work that eats up the week, and launch
-              websites that bring in customers. Contract and project-based work,
-              scoped to what you actually need.
+              Analytics, reporting, and automation built with an auditor&apos;s
+              discipline — dashboards people actually use, reports that send
+              themselves, controls that test themselves, and AI where it earns
+              its place. For small businesses, finance and compliance teams, and
+              everyone in between.
             </motion.p>
 
             <motion.div
@@ -104,8 +104,8 @@ export default function Hero() {
               transition={{ duration: 0.7, delay: 0.85 }}
               className="mt-10 flex flex-wrap items-center gap-4"
             >
-              <Magnetic href="#services">
-                See services
+              <Magnetic href="#capabilities">
+                What I do
                 <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">
                   →
                 </span>

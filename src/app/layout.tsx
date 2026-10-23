@@ -19,9 +19,9 @@ const mono = JetBrains_Mono({
   weight: ["400", "500", "700"],
 });
 
-const TITLE = "Tyler Hoylman — Reporting, Automation & Websites for Small Business";
+const TITLE = "Tyler Hoylman — Audit, Analytics, Automation, AI";
 const DESCRIPTION =
-  "Contract reporting, process automation, and website projects for small and mid-sized businesses. Dashboards and automated reports, less manual data entry, and fast websites that bring in customers. Chattanooga, TN and remote.";
+  "Analytics, reporting, and automation built with an auditor's discipline — dashboards, automated reports, control testing, process automation, applied AI, and websites. For small businesses, finance and compliance teams, and everyone in between. Chattanooga, TN and remote.";
 
 export const SITE_URL = "https://tylerhoylman.com";
 
