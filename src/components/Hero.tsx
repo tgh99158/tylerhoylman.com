@@ -14,7 +14,7 @@ const HEADLINE: { word: string; accent?: boolean }[][] = [
 const PROOF = [
   { stat: "$1B+", label: "Insurer — accounting automation delivered end to end" },
   { stat: "F1000", label: "Fortune 1000 — fraud investigation led with SQL, Python, Power BI" },
-  { stat: "ERP", label: "Reporting built in Sage X3, SQL Server, SSRS, Crystal" },
+  { stat: "Global", label: "Restaurant chain — pricing models and dashboards for hundreds of locations" },
   { stat: "MSBA", label: "UGA Terry College of Business — Business Analytics" },
 ];
 
@@ -126,7 +126,7 @@ export default function Hero() {
                   <span className="absolute inline-flex h-full w-full rounded-full bg-pass opacity-70 motion-safe:animate-ping" />
                   <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-pass" />
                 </span>
-                Open to the occasional project
+                Open to select engagements
               </span>
               <span className="h-3 w-px bg-line-bright" />
               <span>Chattanooga, TN</span>
