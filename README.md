@@ -17,7 +17,7 @@ Two pages:
 - **`/portfolio`** — the background page, linked from the resume and from the
   homepage About card. Hero with quick facts → About → Experience timeline →
   the same demo and Work sections → Skills → Education & certifications →
-  Contact. Written neutrally ("a role or a project") because both employers
+  Contact. Written neutrally (an open invitation to talk) because both employers
   and clients land on it.
 
 Experience on `/portfolio` mirrors the resume (titles, dates, bullets) —

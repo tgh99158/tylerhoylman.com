@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { Reveal, Magnetic } from "./ui";
 
 /** Contact block shared by every page. The headline is the swappable framing:
- *  the homepage speaks to clients, /portfolio speaks to "a role or a project". */
+ *  the homepage speaks to clients, /portfolio is a general invitation. */
 export default function Contact({ headline }: { headline: ReactNode }) {
   return (
     <section id="contact" className="relative scroll-mt-28 pb-24 lg:pb-36">

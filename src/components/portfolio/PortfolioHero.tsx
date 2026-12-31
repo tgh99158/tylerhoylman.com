@@ -5,7 +5,7 @@ import GridField from "../GridField";
 import { Magnetic } from "../ui";
 
 const FACTS = [
-  { k: "Current", v: "Data Analyst", sub: "4+ years in analytics & reporting" },
+  { k: "Current", v: "Data Analyst", sub: "HomeServe · January 2027 – Present" },
   { k: "Previously", v: "ERP Systems & Reporting Specialist", sub: "Vincit Group · April 2025 – December 2026" },
   { k: "Education", v: "MS Business Analytics", sub: "University of Georgia, Terry College" },
   { k: "Based", v: "Chattanooga, TN", sub: "Working locally and remotely" },

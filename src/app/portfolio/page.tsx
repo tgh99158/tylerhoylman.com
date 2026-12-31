@@ -12,7 +12,7 @@ import Footer from "@/components/Footer";
 
 const TITLE = "Tyler Hoylman — Portfolio";
 const DESCRIPTION =
-  "Data analyst. Background, experience, and selected work: ERP reporting at Vincit Group, analytics and IT audit consulting at Fastrics, and an MS in Business Analytics from UGA. Chattanooga, TN.";
+  "Data analyst at HomeServe. Background, experience, and selected work: ERP reporting at Vincit Group, analytics and IT audit consulting at Fastrics, and an MS in Business Analytics from UGA. Chattanooga, TN.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -64,8 +64,8 @@ export default function Portfolio() {
         <Contact
           headline={
             <>
-              Whether it&apos;s a role or a project,{" "}
-              <span className="text-signal display-glow">let&apos;s talk</span>.
+              Working on something interesting?{" "}
+              <span className="text-signal display-glow">Let&apos;s talk</span>.
             </>
           }
         />

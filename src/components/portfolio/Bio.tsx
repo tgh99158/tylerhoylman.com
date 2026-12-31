@@ -28,9 +28,9 @@ export default function Bio() {
               reports, SQL views, and automated report delivery that finance,
               production, and supply chain teams ran on, along with the
               requirements gathering, upgrade testing, and end-user training that
-              come with owning a system. Today I&apos;m a data analyst, and I also
-              take on select
-              analytics and automation projects through this site.
+              come with owning a system. Today I&apos;m a data analyst at
+              HomeServe, and I take on the occasional analytics or automation
+              project through this site.
             </p>
           </Reveal>
           <Reveal delay={0.14}>

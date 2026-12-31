@@ -9,7 +9,7 @@ type Role = { title: string; dates?: string; bullets: string[] };
 type Job = {
   company: string;
   descriptor?: string;
-  location: string;
+  location?: string;
   dates: string;
   disciplines: Discipline[];
   roles: Role[];
@@ -23,6 +23,12 @@ const DISCIPLINE_COLOR: Record<Discipline, string> = {
 };
 
 const JOBS: Job[] = [
+  {
+    company: "HomeServe",
+    dates: "January 2027 – Present",
+    disciplines: ["Analytics"],
+    roles: [{ title: "Data Analyst", bullets: [] }],
+  },
   {
     company: "Vincit Group",
     location: "Chattanooga, TN",
@@ -125,9 +131,11 @@ export default function Experience() {
                     <p className="mt-2 font-mono text-[0.68rem] tracking-[0.14em] text-ink-faint uppercase">
                       {j.dates}
                     </p>
-                    <p className="mt-1 font-mono text-[0.68rem] tracking-[0.14em] text-ink-faint uppercase">
-                      {j.location}
-                    </p>
+                    {j.location && (
+                      <p className="mt-1 font-mono text-[0.68rem] tracking-[0.14em] text-ink-faint uppercase">
+                        {j.location}
+                      </p>
+                    )}
                     <p className="mt-3 font-mono text-[0.64rem] tracking-[0.16em] uppercase">
                       {j.disciplines.map((d, di) => (
                         <span key={d} className={DISCIPLINE_COLOR[d]}>
@@ -151,17 +159,19 @@ export default function Experience() {
                             </span>
                           )}
                         </div>
-                        <ul className="mt-3 space-y-2.5">
-                          {r.bullets.map((b) => (
-                            <li key={b} className="flex gap-3 text-[0.92rem] leading-relaxed text-ink-dim">
-                              <span
-                                aria-hidden="true"
-                                className="mt-[0.7em] h-px w-3 shrink-0 bg-line-bright"
-                              />
-                              {b}
-                            </li>
-                          ))}
-                        </ul>
+                        {r.bullets.length > 0 && (
+                          <ul className="mt-3 space-y-2.5">
+                            {r.bullets.map((b) => (
+                              <li key={b} className="flex gap-3 text-[0.92rem] leading-relaxed text-ink-dim">
+                                <span
+                                  aria-hidden="true"
+                                  className="mt-[0.7em] h-px w-3 shrink-0 bg-line-bright"
+                                />
+                                {b}
+                              </li>
+                            ))}
+                          </ul>
+                        )}
                       </div>
                     ))}
                   </div>

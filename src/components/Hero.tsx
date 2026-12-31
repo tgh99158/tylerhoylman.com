@@ -126,7 +126,7 @@ export default function Hero() {
                   <span className="absolute inline-flex h-full w-full rounded-full bg-pass opacity-70 motion-safe:animate-ping" />
                   <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-pass" />
                 </span>
-                Taking on new projects
+                Open to the occasional project
               </span>
               <span className="h-3 w-px bg-line-bright" />
               <span>Chattanooga, TN</span>
