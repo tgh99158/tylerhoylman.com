@@ -12,7 +12,7 @@ import Footer from "@/components/Footer";
 
 const TITLE = "Tyler Hoylman — Portfolio";
 const DESCRIPTION =
-  "Background, experience, and selected work: ERP reporting at Vincit Group, analytics and IT audit consulting at Fastrics, and an MS in Business Analytics from UGA. Chattanooga, TN.";
+  "Data analyst. Background, experience, and selected work: ERP reporting at Vincit Group, analytics and IT audit consulting at Fastrics, and an MS in Business Analytics from UGA. Chattanooga, TN.";
 
 export const metadata: Metadata = {
   title: TITLE,

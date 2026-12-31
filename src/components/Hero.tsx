@@ -5,16 +5,16 @@ import CompassMark from "./CompassMark";
 import GridField from "./GridField";
 import { Magnetic } from "./ui";
 
-/** Two lines: analytics + audit, then automation. */
 const HEADLINE: { word: string; accent?: boolean }[][] = [
-  [{ word: "Numbers" }, { word: "you" }, { word: "can" }, { word: "trust.", accent: true }],
-  [{ word: "Work" }, { word: "that" }, { word: "runs" }, { word: "itself." }],
+  [{ word: "Automation" }, { word: "that" }],
+  [{ word: "produces" }, { word: "its" }, { word: "own" }],
+  [{ word: "evidence.", accent: true }],
 ];
 
 const PROOF = [
   { stat: "$1B+", label: "Insurer — accounting automation delivered end to end" },
   { stat: "F1000", label: "Fortune 1000 — fraud investigation led with SQL, Python, Power BI" },
-  { stat: "ERP", label: "Daily reporting work in Sage X3, SQL Server, SSRS, Crystal" },
+  { stat: "ERP", label: "Reporting built in Sage X3, SQL Server, SSRS, Crystal" },
   { stat: "MSBA", label: "UGA Terry College of Business — Business Analytics" },
 ];
 
@@ -58,7 +58,7 @@ export default function Hero() {
               {HEADLINE.map((line, li) => (
                 <span key={li} className="block">
                   {line.map((w, wi) => {
-                    const i = li * 4 + wi;
+                    const i = HEADLINE.slice(0, li).flat().length + wi;
                     return (
                       <span key={wi} className="inline-block overflow-hidden pb-[0.08em]">
                         <motion.span

@@ -67,8 +67,8 @@ const PROJECTS: Project[] = [
   {
     n: "03",
     title: "Automated report delivery",
-    status: "production",
-    context: "Current ERP & reporting role",
+    status: "delivered",
+    context: "ERP & reporting role",
     disciplines: ["Analytics", "Automation"],
     problem:
       "Recurring reports that only went out when someone remembered to run them, export them, and email them — and each manager needed a slightly different version.",

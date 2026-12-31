@@ -23,12 +23,13 @@ export default function Bio() {
           </Reveal>
           <Reveal delay={0.07}>
             <p>
-              Today I&apos;m the ERP systems and reporting specialist at Vincit
-              Group in Chattanooga, where I build and maintain the reports, SQL
-              views, and automated report delivery that finance, production, and
-              supply chain teams run on, along with the requirements gathering,
-              upgrade testing, and end-user training that come with owning a
-              system. I also take on select
+              From there I became the ERP systems and reporting specialist at
+              Vincit Group in Chattanooga, where I built and maintained the
+              reports, SQL views, and automated report delivery that finance,
+              production, and supply chain teams ran on, along with the
+              requirements gathering, upgrade testing, and end-user training that
+              come with owning a system. Today I&apos;m a data analyst, and I also
+              take on select
               analytics and automation projects through this site.
             </p>
           </Reveal>

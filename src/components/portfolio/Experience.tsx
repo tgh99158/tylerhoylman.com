@@ -26,16 +26,16 @@ const JOBS: Job[] = [
   {
     company: "Vincit Group",
     location: "Chattanooga, TN",
-    dates: "April 2025 – Present",
+    dates: "April 2025 – December 2026",
     disciplines: ["Analytics", "Automation", "Systems"],
     roles: [
       {
         title: "ERP Systems and Reporting Specialist",
         bullets: [
-          "Reverse-engineer, troubleshoot, and optimize SQL views, SSRS reports, and Crystal Reports on Sage X3 and the Nectari/SEI reporting layer, tracing report logic back to source tables for finance, production, and supply chain teams.",
-          "Build and maintain automated data pipelines and SSRS data-driven subscriptions that deliver reporting across multiple business units.",
-          "Integrate and model data from newly acquired entities so it aligns with the ERP framework.",
-          "Gather requirements, write functional specs, build test plans for system upgrades, and train end users.",
+          "Reverse-engineered, troubleshot, and optimized SQL views, SSRS reports, and Crystal Reports on Sage X3 and the Nectari/SEI reporting layer, tracing report logic back to source tables for finance, production, and supply chain teams.",
+          "Built and maintained automated data pipelines and SSRS data-driven subscriptions that delivered reporting across multiple business units.",
+          "Integrated and modeled data from newly acquired entities so it aligned with the ERP framework.",
+          "Gathered requirements, wrote functional specs, built test plans for system upgrades, and trained end users.",
         ],
       },
     ],

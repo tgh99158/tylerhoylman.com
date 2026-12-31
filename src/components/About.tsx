@@ -21,8 +21,8 @@ export default function About() {
                 Tyler Hoylman
               </div>
               <p className="mt-3 text-[1rem] leading-relaxed text-ink-dim">
-                ERP systems and reporting specialist with a background in IT audit
-                and analytics consulting, and an MS in Business Analytics from UGA.
+                Data analyst with a background in ERP reporting, IT audit, and
+                analytics consulting, and an MS in Business Analytics from UGA.
                 Based in Chattanooga, TN.
               </p>
             </div>
