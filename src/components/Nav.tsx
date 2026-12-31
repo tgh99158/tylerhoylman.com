@@ -9,6 +9,7 @@ const HOME_LINKS: NavLink[] = [
   { href: "#demo", label: "Demo" },
   { href: "#work", label: "Work" },
   { href: "#process", label: "Process" },
+  { href: "/projects", label: "Projects" },
   { href: "/portfolio", label: "About" },
 ];
 
@@ -50,7 +51,7 @@ export default function Nav({
           <span className="text-ink">Hoylman</span>
         </a>
 
-        <div className="hidden items-center gap-8 md:flex">
+        <div className="hidden items-center gap-5 md:flex lg:gap-8">
           {links.map((l) => (
             <a
               key={l.href}

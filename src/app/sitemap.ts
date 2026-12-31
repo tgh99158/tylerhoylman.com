@@ -14,5 +14,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    {
+      url: "https://tylerhoylman.com/projects",
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: "https://tylerhoylman.com/projects/college-football-rankings",
+      changeFrequency: "daily",
+      priority: 0.7,
+    },
   ];
 }

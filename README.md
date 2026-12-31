@@ -9,7 +9,7 @@ the whole market. The "Sound familiar?" strip mixes small-business and
 finance/compliance pain points, each capability card carries items for both,
 and websites sit beneath the four A's as a small-business add-on.
 
-Two pages:
+Main pages:
 
 - **`/`** — the client-facing homepage. Hero → Capabilities → live bill-check
   demo → Work (client work, then "In the lab") → How it works → About (a
@@ -19,6 +19,12 @@ Two pages:
   the same demo and Work sections → Skills → Education & certifications →
   Contact. Written neutrally (an open invitation to talk) because both employers
   and clients land on it.
+
+- **`/projects`** — personal projects directory. Add a project by giving it a
+  page under `src/app/projects/` and an entry in `src/app/projects/page.tsx`.
+- **`/projects/college-football-rankings`** — live FBS rankings. The deploy
+  workflow runs `scripts/cfb_rankings.py` before each build (daily, August
+  through January), which writes `src/data/cfb-rankings.json`.
 
 Experience on `/portfolio` mirrors the resume (titles, dates, bullets) —
 update `src/components/portfolio/Experience.tsx` when the resume changes.
@@ -55,6 +61,8 @@ One-time setup in GitHub → Settings → Secrets and variables → Actions:
 
 - Secret `CLOUDFLARE_API_TOKEN` — custom token with Account › Cloudflare Pages › Edit
 - Secret `CLOUDFLARE_ACCOUNT_ID`
+- Secret `CFBD_API_KEY` — collegefootballdata.com key; without it the rankings
+  page shows the data committed in the repo
 - Variable `CLOUDFLARE_PROJECT_NAME` — the Pages project that serves tylerhoylman.com
 
 Until those exist the workflow skips the deploy rather than failing. For a

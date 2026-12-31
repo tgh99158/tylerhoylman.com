@@ -1,9 +1,11 @@
 # Builds the static export and publishes it to the existing Cloudflare Pages
-# (Direct Upload) project on every push to main.
+# (Direct Upload) project on every push to main, and every morning during the
+# football season so /projects/college-football-rankings stays current.
 #
 # One-time setup in GitHub → Settings → Secrets and variables → Actions:
 #   Secrets:   CLOUDFLARE_API_TOKEN   (custom token: Account › Cloudflare Pages › Edit)
 #              CLOUDFLARE_ACCOUNT_ID
+#              CFBD_API_KEY           (collegefootballdata.com; refreshes the rankings)
 #   Variables: CLOUDFLARE_PROJECT_NAME (the Pages project that has tylerhoylman.com
 #              under Custom domains)
 #
@@ -15,6 +17,8 @@ name: Deploy to Cloudflare Pages
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "0 11 * 1,8-12 *" # 11:00 UTC daily, August through January
   workflow_dispatch:
 
 concurrency:
@@ -30,6 +34,7 @@ jobs:
       deployments: write
     env:
       READY: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' && vars.CLOUDFLARE_PROJECT_NAME != '' }}
+      HAS_CFBD: ${{ secrets.CFBD_API_KEY != '' }}
     steps:
       - name: Skip until Cloudflare settings exist
         if: env.READY != 'true'
@@ -38,6 +43,16 @@ jobs:
       - name: Checkout
         if: env.READY == 'true'
         uses: actions/checkout@v6
+
+      # A failed refresh stops the deploy, leaving the last good rankings online.
+      - name: Refresh football rankings
+        if: env.READY == 'true' && env.HAS_CFBD == 'true'
+        env:
+          CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
+        run: |
+          python3 -m venv /tmp/rankings
+          /tmp/rankings/bin/pip install --quiet numpy
+          /tmp/rankings/bin/python scripts/cfb_rankings.py
 
       - name: Set up Node
         if: env.READY == 'true'

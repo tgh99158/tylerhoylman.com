@@ -25,6 +25,9 @@ export default function Footer() {
           <a href="/portfolio" className="transition-colors hover:text-signal">
             Portfolio
           </a>
+          <a href="/projects" className="transition-colors hover:text-signal">
+            Projects
+          </a>
           <a
             href="https://github.com/tgh99158"
             className="transition-colors hover:text-signal"
