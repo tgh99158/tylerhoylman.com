@@ -26,6 +26,12 @@ Main pages:
   workflow runs `scripts/cfb_rankings.py` before each build (daily, August
   through January), which writes `src/data/cfb-rankings.json`.
 
+- **`/golf/`** — Mulligan Bay, a standalone 3D golf game in `public/golf/`. It is
+  prebuilt static files, separate from the Next.js app, and installs to a phone's
+  home screen. `sw.js` caches every file for offline play; its cache name must
+  change whenever any file in the folder does, or installed copies won't update.
+  Nothing links to it and it is marked `noindex`.
+
 Experience on `/portfolio` mirrors the resume (titles, dates, bullets) —
 update `src/components/portfolio/Experience.tsx` when the resume changes.
 
