@@ -12,8 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    // Prebuilt game, not part of the Next.js app.
-    "public/golf/**",
+    // Prebuilt games, not part of the Next.js app.
+    "public/games/**",
   ]),
 ]);
 
