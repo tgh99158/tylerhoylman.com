@@ -32,6 +32,10 @@ Main pages:
   home screen. `sw.js` caches every file for offline play; its cache name must
   change whenever any file in the folder does, or installed copies won't update.
   Nothing links to it and it is marked `noindex`.
+  Its leaderboard and live matches run on a small Cloudflare Worker in `server/golf/`
+  (one Durable Object, free plan). The deploy workflow publishes it and writes its
+  address to `games/golf/net.json`; without that file the game hides those features.
+  Test it with `npm run dev` and `npm test` in `server/golf/`.
 
 Experience on `/portfolio` mirrors the resume (titles, dates, bullets) —
 update `src/components/portfolio/Experience.tsx` when the resume changes.
@@ -67,6 +71,7 @@ the static export and runs `wrangler pages deploy out` on every push to `main`
 One-time setup in GitHub → Settings → Secrets and variables → Actions:
 
 - Secret `CLOUDFLARE_API_TOKEN` — custom token with Account › Cloudflare Pages › Edit
+  and Account › Workers Scripts › Edit (the second is for the golf game's server)
 - Secret `CLOUDFLARE_ACCOUNT_ID`
 - Secret `CFBD_API_KEY` — collegefootballdata.com key; without it the rankings
   page shows the data committed in the repo

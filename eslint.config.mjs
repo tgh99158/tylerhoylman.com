@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Prebuilt games, not part of the Next.js app.
     "public/games/**",
+    // Cloudflare Worker for the golf game, with its own package.
+    "server/**",
   ]),
 ]);
 
