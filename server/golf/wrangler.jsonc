@@ -1,0 +1,10 @@
+{
+  // Mulligan Bay's server: leaderboard, who is online, and matches between two players.
+  // One SQLite-backed Durable Object, which the Workers Free plan includes.
+  "name": "mulligan-bay",
+  "main": "src/index.js",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  "durable_objects": { "bindings": [{ "name": "LOBBY", "class_name": "Lobby" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Lobby"] }]
+}

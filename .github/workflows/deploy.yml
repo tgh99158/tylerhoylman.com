@@ -3,7 +3,8 @@
 # football season so /projects/college-football-rankings stays current.
 #
 # One-time setup in GitHub → Settings → Secrets and variables → Actions:
-#   Secrets:   CLOUDFLARE_API_TOKEN   (custom token: Account › Cloudflare Pages › Edit)
+#   Secrets:   CLOUDFLARE_API_TOKEN   (custom token: Account › Cloudflare Pages › Edit,
+#                                      and Account › Workers Scripts › Edit for the golf server)
 #              CLOUDFLARE_ACCOUNT_ID
 #              CFBD_API_KEY           (collegefootballdata.com; refreshes the rankings)
 #   Variables: CLOUDFLARE_PROJECT_NAME (the Pages project that has tylerhoylman.com
@@ -66,6 +67,30 @@ jobs:
         run: |
           npm ci
           npm run build
+
+      - name: Install game server tools
+        if: env.READY == 'true'
+        continue-on-error: true
+        working-directory: server/golf
+        run: npm ci
+
+      # Mulligan Bay's server (leaderboard, who is online, live matches). Needs the
+      # API token to also have Account › Workers Scripts › Edit. Without it this step
+      # fails on its own, the site still deploys, and the game hides those features.
+      - name: Deploy game server
+        if: env.READY == 'true'
+        continue-on-error: true
+        shell: bash
+        working-directory: server/golf
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: "false"
+        run: |
+          npx --no-install wrangler deploy 2>&1 | tee /tmp/server.log
+          url=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' /tmp/server.log | head -1)
+          test -n "$url"
+          echo "{\"url\":\"$url\"}" > "$GITHUB_WORKSPACE/out/games/golf/net.json"
 
       - name: Deploy
         if: env.READY == 'true'

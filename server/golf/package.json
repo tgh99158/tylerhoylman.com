@@ -1,0 +1,12 @@
+{
+  "name": "mulligan-bay-server",
+  "private": true,
+  "description": "Leaderboard, presence and live matches for the golf game at /games/golf/",
+  "scripts": {
+    "dev": "wrangler dev --port 8790 --var DEV:1",
+    "deploy": "wrangler deploy",
+    "test": "node test.cjs"
+  },
+  "dependencies": { "obscenity": "0.4.6" },
+  "devDependencies": { "wrangler": "4.177.0", "ws": "^8.18.0" }
+}
