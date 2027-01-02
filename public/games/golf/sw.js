@@ -1,6 +1,6 @@
 // Keeps the whole game on the device so it opens with no signal.
 // The name changes with every build; a new one is fetched in the background and used from the next launch.
-const CACHE = 'mulligan-bay-d206ca5a6d';
+const CACHE = 'mulligan-bay-7fd71f1aec';
 const FILES = [
   "./",
   "three.min.js",
