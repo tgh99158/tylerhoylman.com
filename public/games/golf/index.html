@@ -2655,7 +2655,7 @@ function shopCam(dt, cut) {
 }
 
 /* ---------- other players: the leaderboard, who is online, and live matches ---------- */
-const VER = 'c68e88e29e';                                     // the same rules on both phones, or no match
+const VER = '2d184326ab';                                     // the same rules on both phones, or no match
 const Net = G.net = {
   url: '', ws: null, up: 0, n: 0, tries: 0, rows: null, me0: '', m: null, calls: [], out: null, board0: 0,
   /* the address of the server sits in a small file next to the game. Without it the game simply has no leaderboard */
@@ -2742,7 +2742,7 @@ const Duel = {
   aim(m) { const d = Net.m; if (!this.live()) return; d.moved = performance.now(); this.chip(); if (G.state !== 'aim' || cur()?.id !== 'foe' || d.q.length || d.busy) return; const c = +m.c, h = +m.h; if (!CLUBS[c] || !(Math.abs(h) < 20)) return; if (G.sh.club !== c) { G.sh.club = c; if (CLUBS[c].putt) G.sh.range = PUTT_RANGES.find(r => r >= pinDist(cur().ball) * 1.25) || 40; cur().golfer.setClub(c); } setHead(h); refresh(); },
   hear(m) { const d = Net.m; if (!this.live() || !(m.n > d.seen)) return; d.seen = m.n; d.moved = performance.now(); try { d.q.push(this.read(m.b)); } catch (e) { return this.broken(); } this.pump(); },
   read(b) {
-    const N = (v, lim = 2e4) => { v = +v; if (!(Math.abs(v) <= lim)) throw 0; return v; }, fr = Path.open(b.path), lie = v => { v = N(v); if (!SURF[v]) throw 0; return v; }; if (!CLUBS[b.c] || !['rest', 'cup', 'water', 'ob'].includes(b.res) || fr.length < 2) throw 0; const [x, y, z] = b.e.map(N), ld = b.ld ? { x: N(b.ld[0]), z: N(b.ld[1]) } : null; if (b.res === 'water' && !b.after) throw 0;
+    const N = (v, lim = 2e4) => { v = +v; if (!(Math.abs(v) <= lim)) throw 0; return v; }, fr = Path.open(b.path), lie = v => { v = N(v); if (!SURF[v]) throw 0; return v; }; if (!CLUBS[b.c] || !['rest', 'cup', 'water', 'ob'].includes(b.res) || fr.length < 2) throw 0; const [x, y, z] = b.e.map(v => N(v)), ld = b.ld ? { x: N(b.ld[0]), z: N(b.ld[1]) } : null; if (b.res === 'water' && !b.after) throw 0;
     return { hi: N(b.hi), k: N(b.k), c: +b.c, h: N(b.h, 20), r: clamp(N(b.r), 0, 40), tp: clamp(N(b.tp), -1, 1), sd: clamp(N(b.sd), -1, 1), bo: !!b.bo, pw: clamp(N(b.pw), .01, 1.1), er: clamp(N(b.er), -9, 9), be: !!b.be, after: b.after && { x: N(b.after.x), y: N(b.after.y), z: N(b.after.z), s: lie(b.after.s) },
       rec: { frames: fr, res: b.res, x, y, z, s: lie(b.e[3]), landed: { x: N(b.la[0]), y: N(b.la[1]), z: N(b.la[2]), s: lie(b.la[3]) }, lastDry: ld, low: N(b.lo), apex: N(b.ap), ev: b.ev.slice(0, 60).map(e => ({ t: String(e[0]), f: N(e[1]), x: N(e[2]), y: N(e[3]), z: N(e[4]), s: N(e[5]), vn: N(e[6]), tree: e[7] ? { k: String(e[7]) } : null, stone: !!e[8] })) } };
   },
